@@ -1,0 +1,17 @@
+{
+  "name": "@elevator-sim/shared",
+  "version": "1.0.0",
+  "description": "Shared types and utilities for elevator simulation",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  },
+  "files": [
+    "dist"
+  ]
+} 

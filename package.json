@@ -1,0 +1,24 @@
+{
+  "name": "elevator-sim-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Elevator simulation system - fullstack application",
+  "workspaces": [
+    "backend",
+    "frontend", 
+    "shared"
+  ],
+  "scripts": {
+    "build": "npm run build -ws",
+    "build:shared": "npm run build -w shared",
+    "build:backend": "npm run build -w backend",
+    "build:frontend": "npm run build -w frontend",
+    "dev:shared": "npm run dev -w shared",
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "install:all": "npm install"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  }
+} 

@@ -1,0 +1,35 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: ./backend/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - ELEVATORS=3
+      - FLOORS=15
+      - TICK_MS=200
+      - MOVE_PER_FLOOR_MS=700
+      - DOOR_OPEN_MS=400
+      - DOOR_DWELL_MS=700
+      - DOOR_CLOSE_MS=400
+    networks:
+      - elevnet
+  frontend:
+    build:
+      context: .
+      dockerfile: ./frontend/Dockerfile
+    ports:
+      - "5173:80"
+    environment:
+      - VITE_API_BASE=http://localhost:3000/api
+      - VITE_WS_BASE=http://localhost:3000
+    depends_on:
+      - backend
+    networks:
+      - elevnet
+
+networks:
+  elevnet:
+    driver: bridge
